@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics - SIDS</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Smart Intrusion Detection System</h1>
+    <h2>Analytics</h2>
+
+    <nav>
+        
+    <a href="/dashboard">Dashboard</a> |
+    <a href="/detections">Detection History</a> |
+    <a href="/live-monitor">Live Monitoring</a> |
+    <a href="/analytics">Analytics</a> |
+    <a href="/model">Model Information</a>
+
+    </nav>
+
+    <hr>
+
+    <h2>Detection Analytics</h2>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h3>Total Detections</h3>
+        <p>{{ stats.total }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>BENIGN Detections</h3>
+        <p class="safe">{{ stats.benign }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>PortScan Detections</h3>
+        <p class="danger">{{ stats.portscan }}</p>
+    </div>
+
+</div>
+<h2>Detection Distribution</h2>
+
+<div class="stat-card" style="max-width: 500px; margin-top: 20px;">
+    <canvas id="detectionChart"></canvas>
+</div>
+
+<script>
+
+    const benignCount = {{ stats.benign }};
+    const portscanCount = {{ stats.portscan }};
+
+    const ctx = document.getElementById("detectionChart");
+
+    new Chart(ctx, {
+        type: "pie",
+
+        data: {
+            labels: ["BENIGN", "PortScan"],
+
+            datasets: [{
+                data: [benignCount, portscanCount],
+
+                backgroundColor: [
+                    "#22c55e",
+                    "#ef4444"
+                ]
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            plugins: {
+                legend: {
+                    position: "bottom"
+                }
+            }
+        }
+    });
+
+</script>
+
+</body>
+</html>

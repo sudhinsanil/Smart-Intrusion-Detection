@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Model Information - SIDS</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Smart Intrusion Detection System</h1>
+    <h2>Model Information</h2>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a> |
+        <a href="/detections">Detection History</a> |
+        <a href="/live-monitor">Live Monitoring</a> |
+        <a href="/analytics">Analytics</a> |
+        <a href="/model">Model Information</a>
+    </nav>
+
+    <hr>
+
+    <h2>Machine Learning Model</h2>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h3>Dataset</h3>
+        <p>CIC-IDS2017</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Algorithm</h3>
+        <p>Random Forest</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Features</h3>
+        <p>39</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Accuracy</h3>
+        <p>99.96%</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>PortScan Recall</h3>
+        <p>98.26%</p>
+    </div>
+
+</div>
+</body>
+</html>

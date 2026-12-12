@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Monitoring - SIDS</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Smart Intrusion Detection System</h1>
+    <h2>Live Network Monitoring</h2>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a> |
+        <a href="/detections">Detection History</a> |
+        <a href="/live-monitor">Live Monitoring</a>
+    </nav>
+
+    <hr>
+
+    <h2>Network Monitoring Control</h2>
+
+    <p>Use the buttons below to control network monitoring.</p>
+
+    <br>
+
+    <button onclick="startMonitoring()">
+        Start Monitoring
+    </button>
+
+    <button onclick="stopMonitoring()">
+        Stop Monitoring
+    </button>
+
+<h3 id="status">Checking monitoring status...</h3>
+<hr>
+
+<h2>Live Detection Results</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Time</th>
+            <th>Source IP</th>
+            <th>Destination IP</th>
+            <th>Protocol</th>
+            <th>Prediction</th>
+        </tr>
+    </thead>
+
+    <tbody id="detection-table">
+        <tr>
+            <td colspan="5">Waiting for detection records...</td>
+        </tr>
+    </tbody>
+</table>
+    <script>
+
+        function startMonitoring() {
+
+            fetch("/start-monitoring",{
+                 method: "POST"
+            })
+                .then(response => response.text())
+                .then(message => {
+                    document.getElementById("status").innerText = message;
+                });
+
+        }
+
+        function stopMonitoring() {
+
+            fetch("/stop-monitoring",{
+                 method: "POST"
+            })
+                .then(response => response.text())
+                .then(message => {
+                    document.getElementById("status").innerText = message;
+                });
+        
+
+        }
+
+        function checkStatus() {
+
+    fetch("/monitor-status")
+        .then(response => response.json())
+        .then(data => {
+
+            const status = document.getElementById("status");
+
+            if (data.running) {
+                status.innerText = "Monitoring Status: RUNNING";
+                status.style.color = "green";
+            } else {
+                status.innerText = "Monitoring Status: STOPPED";
+                status.style.color = "red";
+            }
+
+        });
+}
+checkStatus();
+setInterval(checkStatus, 2000);
+loadDetections();
+setInterval(loadDetections, 3000);
+
+function loadDetections() {
+
+    fetch("/live-detections")
+        .then(response => response.json())
+        .then(records => {
+
+            const table = document.getElementById("detection-table");
+
+            table.innerHTML = "";
+
+            if (records.length === 0) {
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="5">No detection records available yet.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            records.forEach(item => {
+
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+    <td>${item.detected_at}</td>
+    <td>${item.source_ip}</td>
+    <td>${item.destination_ip}</td>
+    <td>${item.protocol}</td>
+    <td class="${item.prediction === 'BENIGN' ? 'safe' : 'danger'}">
+        ${item.prediction}
+    </td>
+`;
+                table.appendChild(row);
+
+            });
+
+        });
+}
+
+    </script>
+
+</body>
+</html>

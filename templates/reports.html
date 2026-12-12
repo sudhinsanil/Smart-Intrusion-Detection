@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports - SIDS</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Smart Intrusion Detection System</h1>
+    <h2>Detection Reports</h2>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a> |
+        <a href="/detections">Detection History</a> |
+        <a href="/live-monitor">Live Monitoring</a> |
+        <a href="/analytics">Analytics</a> |
+        <a href="/model">Model Information</a> |
+        <a href="/reports">Reports</a>
+    </nav>
+
+    <hr>
+
+    <h2>Generate Detection Reports</h2>
+
+    
+<div class="stat-card">
+
+    <h3>Select Report Period</h3>
+
+    <form method="GET" action="/reports">
+
+        <label for="start_date">Start Date:</label>
+        <input type="date" id="start_date" name="start_date" required>
+
+        <br><br>
+
+        <label for="end_date">End Date:</label>
+        <input type="date" id="end_date" name="end_date" required>
+
+        <br><br>
+
+        <button type="submit">Generate Report</button>
+
+    </form>
+
+</div>
+{% if start_date and end_date %}
+
+    <h2>Report Results</h2>
+
+    {% if detections %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Source IP</th>
+                    <th>Destination IP</th>
+                    <th>Protocol</th>
+                    <th>Prediction</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in detections %}
+                    <tr>
+                        <td>{{ item.detected_at }}</td>
+                        <td>{{ item.source_ip }}</td>
+                        <td>{{ item.destination_ip }}</td>
+                        <td>{{ item.protocol }}</td>
+                        <td>
+                            {% if item.prediction == 'BENIGN' %}
+                                <span class="safe">BENIGN</span>
+                            {% else %}
+                                <span class="danger">PortScan</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+        <p>No detections found for the selected dates.</p>
+    {% endif %}
+
+{% else %}
+    <p>Select a date range to generate a report.</p>
+{% endif %}
+
+
+</body>
+</html>

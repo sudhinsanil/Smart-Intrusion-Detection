@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SIDS Dashboard</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Smart Intrusion Detection System</h1>
+    <nav>
+        <a href="/dashboard">Dashboard</a> |
+    <a href="/detections">Detection History</a> |
+    <a href="/live-monitor">Live Monitoring</a> |
+    <a href="/analytics">Analytics</a> |
+    <a href="/model">Model Information</a>|
+    </nav>
+
+    <div class="stats-container">
+
+    <div class="stat-card">
+        <h3>Total Detections</h3>
+        <p>{{ stats.total }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>BENIGN Flows</h3>
+        <p>{{ stats.benign }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>PortScan Detections</h3>
+        <p>{{ stats.portscan }}</p>
+    </div>
+
+</div>
+    <hr>
+
+    <h2>Recent Detection Activity</h2>
+
+    {% if recent_detections %}
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>Date and Time</th>
+                <th>Source IP</th>
+                <th>Destination IP</th>
+                <th>Protocol</th>
+                <th>Prediction</th>
+            </tr>
+
+            {% for item in recent_detections %}
+            <tr>
+                <td>{{ item.detected_at }}</td>
+                <td>{{ item.source_ip }}</td>
+                <td>{{ item.destination_ip }}</td>
+                <td>{{ item.protocol }}</td>
+                <td>{{ item.prediction }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No detection records available yet.</p>
+    {% endif %}
+
+    <p><a href="/detections">View All Detection History</a></p>
+
+</body>
+</html>

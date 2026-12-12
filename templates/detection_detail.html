@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detection Details - SIDS</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Smart Intrusion Detection System</h1>
+    <h2>Detection Details</h2>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a> |
+        <a href="/detections">Detection History</a> |
+        <a href="/live-monitor">Live Monitoring</a> |
+        <a href="/reports">Reports</a>
+    </nav>
+
+    <hr>
+
+    <div class="stat-card">
+        <h3>Basic Information</h3>
+
+        <p><strong>Detection ID:</strong> {{ detection.id }}</p>
+        <p><strong>Detected At:</strong> {{ detection.detected_at }}</p>
+        <p><strong>Source IP:</strong> {{ detection.source_ip }}</p>
+        <p><strong>Destination IP:</strong> {{ detection.destination_ip }}</p>
+        <p><strong>Source Port:</strong> {{ detection.source_port }}</p>
+        <p><strong>Destination Port:</strong> {{ detection.destination_port }}</p>
+        <p><strong>Protocol:</strong> {{ detection.protocol }}</p>
+
+        <p>
+            <strong>Prediction:</strong>
+            {% if detection.prediction == 'BENIGN' %}
+                <span class="safe">BENIGN</span>
+            {% else %}
+                <span class="danger">PortScan</span>
+            {% endif %}
+        </p>
+    </div>
+
+    <h2>Prediction Confidence</h2>
+
+    <div class="stat-card">
+        {% for class_name, probability in detection.confidence.items() %}
+            <p>
+                <strong>{{ class_name }}:</strong>
+                {{ "%.2f"|format(probability * 100) }}%
+            </p>
+        {% endfor %}
+    </div>
+
+    <h2>Flow Features (39)</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Feature Name</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for feature_name, feature_value in detection.features.items() %}
+                <tr>
+                    <td>{{ feature_name }}</td>
+                    <td>{{ feature_value }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="/detections">Back to Detection History</a>
+
+</body>
+</html>

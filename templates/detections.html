@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detection History</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Smart Intrusion Detection System</h1>
+
+    <h2>Detection History</h2>
+    <nav>
+        <a href="/dashboard">Dashboard</a> |
+        <a href="/detections">Detection History</a> |
+        <a href="/live-monitor">Live Monitoring</a> |
+        <a href="/analytics">Analytics</a> |
+        <a href="/model">Model Information</a>
+    </nav>
+
+    {% if detections %}
+
+    
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>ID</th>
+        <th>Date and Time</th>
+        <th>Source IP</th>
+        <th>Destination IP</th>
+        <th>Protocol</th>
+        <th>Prediction</th>
+        <th>Details</th>
+
+    </tr>
+
+    {% for item in detections %}
+
+    <tr>
+        <td>
+            <a href="{{ url_for('detection_detail', detection_id=item.id) }}">
+                {{ item.id }}
+            </a>
+        </td>
+
+        <td>{{ item.detected_at }}</td>
+        <td>{{ item.source_ip }}</td>
+        <td>{{ item.destination_ip }}</td>
+        <td>{{ item.protocol }}</td>
+
+        <td>
+            {% if item.prediction == "PortScan" %}
+                <span class="danger">PORT SCAN</span>
+            {% else %}
+                <span class="safe">BENIGN</span>
+            {% endif %}
+        </td>
+        <td>
+    <a href="{{ url_for('detection_detail', detection_id=item.id) }}">
+        {{ item.id }}
+    </a>
+</td>
+    </tr>
+
+
+    {% endfor %}
+
+</table>
+
+    {% else %}
+
+    <p>No detection records available yet.</p>
+
+    {% endif %}
+
+</body>
+</html>
